@@ -180,10 +180,11 @@
   <main>
     <p class="intro">La photo du bâtiment de l'<b>Institut de Mathématiques de Toulouse</b> a été découpée en morceaux et mélangée. <b>Touchez un morceau</b> voisin de la case vide pour le faire glisser. Vous pouvez aussi toucher un morceau plus loin sur la même ligne ou la même colonne : toute la rangée se décale. Au clavier, utilisez les flèches.</p>
     <div class="bar">
-      <div class="stats">Morceaux bien placés : <b id="ok">0</b> / <b id="total">11</b> · Coups : <b id="moves">0</b></div>
+      <div class="stats">Morceaux bien placés : <b id="ok">0</b> / <b id="total">8</b> · Coups : <b id="moves">0</b></div>
       <div class="btns">
         <div class="level" role="group" aria-label="Niveau">
           <button id="easy" aria-pressed="true">Facile</button>
+          <button id="medium" aria-pressed="false">Moyen</button>
           <button id="hard" aria-pressed="false">Difficile</button>
         </div>
       </div>
@@ -216,12 +217,18 @@
 // Énigme fil rouge du calendrier : lettre donnée à la fin du jeu
 const KEY_HTML = `🔑 <b>Énigme du 24 décembre</b> : votre lettre mystère est <b class="letter">R</b>. Notez-la bien ! Le 24 décembre, il faudra remettre dans l'ordre toutes les lettres récoltées dans le calendrier pour trouver le mot mystère.`;
 
-const LEVELS = { easy: { cols: 4, rows: 3 }, hard: { cols: 5, rows: 4 } };
+// Facile : 3 × 3 morceaux, peu mélangés (quelques coups suffisent) ; Moyen : 4 × 3 ; Difficile : 5 × 4
+const LEVELS = {
+  easy:   { cols: 3, rows: 3, steps: 10,  maxOk: 4 },
+  medium: { cols: 4, rows: 3, steps: 300, maxOk: 5 },
+  hard:   { cols: 5, rows: 4, steps: 500, maxOk: 9 }
+};
 const board = document.getElementById("board");
-let cols, rows, n, tiles, pos, empty, moves, solvedOnce;
+let level, cols, rows, n, tiles, pos, empty, moves, solvedOnce;
 // pos[i] = case occupée par le morceau i ; empty = case vide ; la case vide finale est la dernière
 
-function setup(level) {
+function setup(lv) {
+  level = lv;
   ({ cols, rows } = LEVELS[level]);
   n = cols * rows;
   board.querySelectorAll(".tile").forEach(t => t.remove());
@@ -263,14 +270,15 @@ function shuffle() {
   pos = Array.from({ length: n - 1 }, (_, i) => i);
   empty = n - 1;
   let prev = -1;
-  const steps = n * 25;
+  const steps = LEVELS[level].steps;
   for (let k = 0; k < steps; k++) {
     const options = neighbours(empty).filter(c => c !== prev);
     const cell = options[Math.floor(Math.random() * options.length)];
     const i = pos.indexOf(cell);
     pos[i] = empty; prev = empty; empty = cell;
   }
-  if (correct() > (n - 1) / 2) return shuffle();   // trop facile : on remélange
+  const ok = correct();
+  if (ok > LEVELS[level].maxOk || ok === n - 1) return shuffle();   // trop facile : on remélange
   moves = 0; solvedOnce = false;
   board.classList.remove("done");
   document.getElementById("win").classList.remove("show");
@@ -316,7 +324,7 @@ function update() {
   document.getElementById("moves").textContent = moves;
   document.getElementById("progress").style.width = (ok / (n - 1) * 100) + "%";
   if (ok === n - 1 && !solvedOnce) {
-    stat("fin-taquin", "Fin : taquin IMT (case 20)");
+    stat("fin-taquin-" + level, "Fin : taquin IMT (case 20), niveau " + ({ easy: "facile", medium: "moyen", hard: "difficile" })[level]);
     solvedOnce = true;
     tiles.forEach(t => t.classList.add("fixed"));
     board.classList.add("done");
@@ -326,13 +334,11 @@ function update() {
   }
 }
 
-function setLevel(level) {
-  document.getElementById("easy").setAttribute("aria-pressed", level === "easy");
-  document.getElementById("hard").setAttribute("aria-pressed", level === "hard");
-  setup(level);
+function setLevel(lv) {
+  ["easy", "medium", "hard"].forEach(k => document.getElementById(k).setAttribute("aria-pressed", k === lv));
+  setup(lv);
 }
-document.getElementById("easy").addEventListener("click", () => setLevel("easy"));
-document.getElementById("hard").addEventListener("click", () => setLevel("hard"));
+["easy", "medium", "hard"].forEach(k => document.getElementById(k).addEventListener("click", () => setLevel(k)));
 document.getElementById("shuffle").addEventListener("click", shuffle);
 document.getElementById("again").addEventListener("click", shuffle);
 document.getElementById("nums").addEventListener("click", e => {
