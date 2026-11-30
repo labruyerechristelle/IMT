@@ -207,24 +207,30 @@ const DAYS = {
            <p><b>Combien de chaussettes faut-il prendre, au minimum, pour être sûr·e d'avoir une paire de la même couleur ?</b></p>`,
      sol:`<p><b>3 chaussettes.</b> Avec 2 couleurs, les 3 chaussettes ne peuvent pas être toutes de couleurs différentes : deux d'entre elles sont forcément assorties.</p>
           <p>C'est le <b>principe des tiroirs</b> : si on range n+1 objets dans n tiroirs, un tiroir en contient au moins deux. Simple, mais redoutable en combinatoire !</p>`},
-  3:{type:"toulouse", title:"Fermat, le magistrat toulousain",
-     body:`<p>Au XVII<sup>e</sup> siècle, <b>Pierre de Fermat</b> est conseiller au parlement de Toulouse. Les maths sont son loisir… et quel loisir !</p>
-           <p>Dans la marge de son exemplaire de l'<i>Arithmétique</i> de Diophante, il affirme que l'équation <span class="math">xⁿ + yⁿ = zⁿ</span> n'a aucune solution en nombres entiers positifs dès que n&nbsp;≥&nbsp;3, et qu'il a une démonstration « merveilleuse » que la marge est trop étroite pour contenir.</p>
-           <p>Il a fallu attendre <b>plus de 350 ans</b> : le théorème est démontré par Andrew Wiles en 1994, et publié en 1995.</p>`},
+  3:{type:"enigme", title:"L'énigme de Fermat",
+     body:`<p>On connaît tous 3² + 4² = 5² : 9 + 16 = 25.</p>
+           <p><b>Trouvez un autre trio d'entiers a < b < c, tous plus petits que 15, tels que a² + b² = c².</b> Interdit de tricher en doublant 3, 4, 5 !</p>
+           <p>Et avec des cubes ? Un magistrat toulousain du XVII<sup>e</sup> siècle avait son avis sur la question…</p>`,
+     sol:`<p><b>5, 12, 13</b> : 25 + 144 = 169.</p>
+          <p>Avec des cubes, ou n'importe quelle puissance n ≥ 3, c'est <b>impossible</b>. Pierre de Fermat, conseiller au parlement de Toulouse, l'affirme dans la marge de son <i>Arithmétique</i> de Diophante, avec une démonstration « merveilleuse » que la marge est trop étroite pour contenir.</p>
+          <p>Il a fallu plus de 350 ans : le théorème est démontré par Andrew Wiles en 1994, et publié en 1995.</p>`},
   4:{type:"enigme", title:"On trinque !",
      body:`<p>Au réveillon, 10 ami·es lèvent leur verre. Chacun·e trinque <b>une seule fois</b> avec chacun·e des autres.</p>
            <p><b>Combien de « tchin » entend-on en tout ?</b></p>`,
      sol:`<p><b>45.</b> Chaque personne trinque avec 9 autres, soit 10 × 9 = 90… mais chaque « tchin » est alors compté deux fois (une fois par verre).</p>
           <p>Donc 90 ÷ 2 = <b>45</b>. C'est le nombre de paires qu'on peut former dans un groupe de 10.</p>`},
-  5:{type:"nombre", title:"1729, le nombre du taxi",
-     body:`<p class="big-num">1729</p>
-           <p>Le mathématicien G. H. Hardy rend visite à Srinivasa Ramanujan, malade, et lui dit que le numéro de son taxi, 1729, est bien banal.</p>
-           <p>Ramanujan répond aussitôt que non : c'est <b>le plus petit nombre qui s'écrit de deux façons comme somme de deux cubes positifs</b>.</p>
-           <p><span class="math">1729 = 1³ + 12³ = 9³ + 10³</span></p>`},
-  6:{type:"savoir", title:"Les abeilles sont-elles géomètres ?",
-     body:`<p>Pourquoi les alvéoles des ruches sont-elles des hexagones ?</p>
-           <p>Parmi toutes les façons de découper un plan en cases de même aire, le pavage hexagonal est celle qui <b>utilise le moins de « murs »</b>, donc le moins de cire.</p>
-           <p>On le soupçonnait depuis l'Antiquité, mais cette « conjecture du nid d'abeille » n'a été démontrée qu'en <b>1999</b>, par Thomas Hales.</p>`},
+  5:{type:"enigme", title:"Le nombre du taxi",
+     body:`<p>Certains nombres s'écrivent de <b>deux façons différentes</b> comme somme de deux cubes positifs.</p>
+           <p><b>Quel est le plus petit d'entre eux ?</b> Et quelles sont ses deux écritures ?</p>
+           <p style="color:var(--muted);font-size:14px">Indice : un célèbre mathématicien indien l'a reconnu sur une plaque de taxi.</p>`,
+     sol:`<p><b>1729 = 1³ + 12³ = 9³ + 10³.</b></p>
+          <p>Le mathématicien G. H. Hardy rend visite à Srinivasa Ramanujan, malade, et lui dit que le numéro de son taxi, 1729, est bien banal. Ramanujan répond aussitôt que non : c'est le plus petit nombre qui s'écrit de deux façons comme somme de deux cubes positifs.</p>`},
+  6:{type:"enigme", title:"Le carreleur géomètre",
+     body:`<p>Un carreleur veut couvrir un grand sol avec des carreaux <b>tous identiques</b>, en forme de polygone <b>régulier</b>, sans trou ni chevauchement.</p>
+           <p><b>Parmi le triangle, le carré, le pentagone, l'hexagone et l'octogone, lesquels peut-il utiliser ?</b></p>`,
+     sol:`<p><b>Seulement le triangle équilatéral, le carré et l'hexagone.</b></p>
+          <p>Autour d'un sommet, les angles des carreaux doivent faire exactement 360°. Ça marche avec 6 × 60°, 4 × 90° et 3 × 120°. Mais 360 n'est pas un multiple de 108° (pentagone), et l'octogone (135°) est trop large pour trois et trop étroit pour deux.</p>
+          <p>Les abeilles ont choisi l'hexagone : c'est le pavage qui <b>utilise le moins de « murs »</b>, donc le moins de cire. On le soupçonnait depuis l'Antiquité, mais Thomas Hales ne l'a démontré qu'en 1999.</p>`},
   7:{type:"jeu", title:"Quiz : le Labex CIMI",
      body:`<p>Une semaine déjà ! Place au quiz n° 2, consacré au <b>Labex CIMI</b>, le Centre International de Mathématiques et Informatique de Toulouse.</p>
            <p>Laboratoires, semestres thématiques, langue des signes… 5 questions pour tester vos connaissances.</p>
@@ -235,19 +241,24 @@ const DAYS = {
            <p>Faites glisser, tournez… et reconstituez la photo en un minimum de coups !</p>
 `,
      links:[{label:"Jouer au tangram", url:"https://labruyerechristelle.github.io/IMT/calendrier-avent/tangram/"}]},
-  9:{type:"savoir", title:"0,999… = 1",
-     body:`<p>Ça choque souvent, et pourtant c'est vrai : <span class="math">0,999… = 1</span> (avec une infinité de 9).</p>
-           <p>Une preuve express : <span class="math">1/3 = 0,333…</span> Multiplions par 3 : <span class="math">3/3 = 0,999…</span> Or 3/3 = 1.</p>
-           <p>Ce ne sont pas deux nombres très proches : ce sont <b>deux écritures du même nombre</b>.</p>`},
+  9:{type:"enigme", title:"0,999… et 1",
+     body:`<p>Écrivez 0,999… avec une <b>infinité</b> de 9 après la virgule.</p>
+           <p><b>Ce nombre est-il plus petit que 1, ou égal à 1 ?</b> Et surtout : pouvez-vous le prouver ?</p>`,
+     sol:`<p><b>Il est égal à 1.</b></p>
+          <p>Une preuve express : 1/3 = 0,333… Multiplions par 3 : 3/3 = 0,999… Or 3/3 = 1.</p>
+          <p>Ce ne sont pas deux nombres très proches : ce sont <b>deux écritures du même nombre</b>.</p>`},
   10:{type:"jeu", title:"Quiz : les événements de l'IMT",
      body:`<p>Prix Fermat, workshops à l'autre bout du monde, expositions… l'<b>Institut de Mathématiques de Toulouse</b> ne fait pas que des équations !</p>
            <p>5 questions pour tester vos connaissances sur ses événements.</p>
 `,
      links:[{label:"Jouer au quiz", url:"https://labruyerechristelle.github.io/IMT/calendrier-avent/quiz/quiz-03-imt-evenements.html"}]},
-  11:{type:"savoir", title:"Le ruban qui n'a qu'une face",
-     body:`<p>À tester avec une chute de papier cadeau ! Prenez une bande, faites-lui faire un <b>demi-tour</b>, puis collez les deux bouts : c'est un <b>ruban de Möbius</b>.</p>
-           <p>Suivez-le du doigt : vous passez « dessus » puis « dessous » sans jamais franchir le bord. Il n'a <b>qu'une seule face</b>.</p>
-           <p>Bonus : coupez-le aux ciseaux le long de sa ligne médiane… vous n'obtiendrez pas deux rubans.</p>`},
+  11:{type:"enigme", title:"Le ruban coupé en deux",
+     body:`<p>À tester avec une chute de papier cadeau ! Prenez une bande, faites-lui faire un <b>demi-tour</b>, puis collez les deux bouts.</p>
+           <p>Avec des ciseaux, coupez ce ruban <b>en son milieu, dans le sens de la longueur</b>, jusqu'à revenir au point de départ.</p>
+           <p><b>Combien de morceaux obtenez-vous ?</b> Faites votre pronostic avant d'essayer !</p>`,
+     sol:`<p><b>Un seul !</b> Vous obtenez un ruban deux fois plus long, et plus tortillé.</p>
+          <p>C'est un <b>ruban de Möbius</b> : il n'a qu'une seule face et un seul bord. Suivez-le du doigt, vous passez « dessus » puis « dessous » sans jamais franchir le bord.</p>
+          <p>Bonus : coupez-le cette fois au tiers de sa largeur… surprise garantie.</p>`},
   12:{type:"jeu", title:"Tangram : la promo EUR MINT 2026-2027",
      body:`<p>La photo de la nouvelle promotion de l'<b>EUR MINT</b> a été découpée en 7 pièces de tangram.</p>
            <p>Faites glisser, tournez… et réunissez toute la promo en un minimum de coups !</p>
@@ -270,19 +281,22 @@ const DAYS = {
            <p>5 questions, de la cryptographie (ou pas) au deep learning.</p>
 `,
      links:[{label:"Jouer au quiz", url:"https://labruyerechristelle.github.io/IMT/calendrier-avent/quiz/quiz-04-imt-recherche.html"}]},
-  16:{type:"toulouse", title:"Il y a des maths dans la météo",
-     body:`<p>Le Centre national de recherches météorologiques (CNRM) de Météo-France est installé à <b>Toulouse</b>.</p>
-           <p>Prévoir s'il neigera à Noël, c'est résoudre des <b>équations de la mécanique des fluides</b> sur une grille couvrant toute la planète, avec des millions d'inconnues.</p>
-           <p>Et comme l'atmosphère est chaotique, on lance des dizaines de simulations légèrement différentes : c'est la <b>prévision d'ensemble</b>, qui donne des probabilités plutôt qu'une certitude.</p>`},
+  16:{type:"enigme", title:"Neige à Noël ?",
+     body:`<p>La météo annonce <b>30 % de chances de neige</b> à Toulouse le 25 décembre, et <b>30 %</b> le 26.</p>
+           <p><b>A-t-on 60 % de chances qu'il neige au moins un de ces deux jours ?</b></p>`,
+     sol:`<p><b>Non, pas forcément !</b> Les probabilités ne s'additionnent que si les deux événements ne peuvent pas arriver ensemble. Si les deux jours étaient indépendants, on aurait 1 − 0,7 × 0,7 = <b>51 %</b>. Selon le lien entre les deux jours, on peut avoir entre 30 % et 60 %.</p>
+          <p>Ces calculs sont au cœur de la météo. Au Centre national de recherches météorologiques de Météo-France, à <b>Toulouse</b>, on lance des dizaines de simulations légèrement différentes : c'est la <b>prévision d'ensemble</b>, qui donne des probabilités plutôt qu'une certitude.</p>`},
   17:{type:"enigme", title:"La bûche en 8",
      body:`<p>Vous devez partager une bûche (bien cylindrique) en <b>8 parts identiques</b>…</p>
            <p><b>…avec seulement 3 coups de couteau. Comment faire ?</b></p>`,
      sol:`<p>Pensez en 3D ! Deux coupes <b>en croix dans la longueur</b> donnent 4 longues parts. Puis <b>une coupe en travers</b>, au milieu de la bûche, coupe chacune en deux : <b>8 parts</b>.</p>
           <p>(Les gourmand·es feront plutôt 7 coupes en tranches, on ne juge pas.)</p>`},
-  18:{type:"savoir", title:"Fibonacci dans la pomme de pin",
-     body:`<p>Regardez une pomme de pin par en dessous : ses écailles forment des spirales dans les deux sens. Comptez-les.</p>
-           <p>Vous trouverez très souvent <b>8 spirales dans un sens et 13 dans l'autre</b> : deux nombres consécutifs de la suite de Fibonacci <span class="math">1, 1, 2, 3, 5, 8, 13, 21…</span> où chaque terme est la somme des deux précédents.</p>
-           <p>Même chose pour les ananas ou les cœurs de tournesol : une manière très efficace de ranger des graines.</p>`},
+  18:{type:"enigme", title:"La suite de la pomme de pin",
+     body:`<p>Quel est le nombre suivant ?</p>
+           <p class="big-num">1, 1, 2, 3, 5, 8, 13, …</p>
+           <p><b>Trouvez la règle.</b> Puis, si vous avez une pomme de pin sous la main, retournez-la et comptez ses spirales dans chaque sens…</p>`,
+     sol:`<p><b>21</b> : chaque nombre est la somme des deux précédents (8 + 13 = 21). C'est la <b>suite de Fibonacci</b>.</p>
+          <p>Sur une pomme de pin, on trouve très souvent <b>8 spirales dans un sens et 13 dans l'autre</b> : deux nombres consécutifs de cette suite. Même chose pour les ananas ou les cœurs de tournesol, une manière très efficace de ranger des graines.</p>`},
   19:{type:"enigme", title:"La tournée du Père Noël",
      body:`<p>Le Père Noël doit passer par <b>10 villes, point de départ compris</b>, puis revenir à son point de départ. Il veut comparer tous les itinéraires possibles pour choisir le plus court.</p>
            <p><b>Combien de tournées différentes doit-il examiner ?</b> (une tournée et la même dans l'autre sens comptent pour une)</p>`,
@@ -303,10 +317,12 @@ const DAYS = {
            <p>Les indices arrivent un par un : moins vous en utilisez, plus vous marquez de points. Et c'est la <b>dernière lettre</b> de l'énigme fil rouge !</p>
 `,
      links:[{label:"Jouer au Qui suis-je ?", url:"https://labruyerechristelle.github.io/IMT/calendrier-avent/qui-suis-je/"}]},
-  23:{type:"savoir", title:"Maryam Mirzakhani",
-     body:`<p>En 2014, la mathématicienne iranienne <b>Maryam Mirzakhani</b> devient la <b>première femme</b> à recevoir la médaille Fields, la plus haute distinction en mathématiques.</p>
-           <p>Elle étudiait la géométrie des surfaces courbes et les trajectoires qu'on peut y tracer, un peu comme une bille sur un billard aux formes étranges.</p>
-           <p>Depuis 2019, le <b>12 mai</b>, jour de sa naissance, est la Journée internationale des femmes en mathématiques.</p>`},
+  23:{type:"enigme", title:"Le billard de Maryam",
+     body:`<p>Sur un billard rectangulaire de <b>3 mètres sur 2</b>, sans effet ni frottement, une bille part d'un coin en diagonale, à 45°.</p>
+           <p><b>Combien de fois rebondit-elle sur les bords avant de tomber dans un coin ? Et dans lequel ?</b></p>`,
+     sol:`<p><b>3 rebonds</b>, et elle tombe dans le coin situé sur le même petit côté que son point de départ.</p>
+          <p>L'astuce : au lieu de faire rebondir la bille, on « déplie » le billard. La bille va alors tout droit, et tombe dans un coin dès qu'elle a parcouru un multiple de 3 dans un sens et de 2 dans l'autre, soit 6 et 6.</p>
+          <p>En 2014, <b>Maryam Mirzakhani</b> devient la première femme à recevoir la médaille Fields, la plus haute distinction en mathématiques. Elle étudiait, entre autres, des billards bien plus étranges que celui-ci. Depuis 2019, le <b>12 mai</b>, jour de sa naissance, est la Journée internationale des femmes en mathématiques.</p>`},
   24:{type:"noel", title:"Joyeux Noël !", mystere:true,
      body:`<p>Merci d'avoir ouvert ce calendrier avec nous ! Toute l'équipe de l'<b>Institut de Mathématiques de Toulouse</b>, du <b>Labex CIMI</b> et de l'<b>EUR MINT</b> vous souhaite de très belles fêtes.</p>
            <p>On se retrouve en 2027 pour de nouvelles énigmes.</p>`,
@@ -340,12 +356,12 @@ const ILLUS = {
     return svgWrap(sock(70,C.red,-8)+sock(130,C.vio,4)+sock(190,C.red,10)+`<text x="160" y="146" text-anchor="middle" font-size="13" fill="${C.vdk}" font-weight="700">Combien en tirer ?</text>`);
   },
   3: () => svgWrap(`<path d="M50 30 q55 -12 110 6 v96 q-55 -18 -110 -6z" fill="${C.soft}" stroke="${C.vdk}" stroke-width="2"/><path d="M270 30 q-55 -12 -110 6 v96 q55 -18 110 -6z" fill="#fff" stroke="${C.vdk}" stroke-width="2"/>
-    <text x="215" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="${C.red}">xⁿ + yⁿ ≠ zⁿ</text><text x="215" y="96" text-anchor="middle" font-size="11" fill="${C.vdk}" font-style="italic">n ≥ 3</text>
+    <text x="215" y="96" text-anchor="middle" font-size="44" font-weight="800" fill="${C.red}">?</text>
     ${[52,64,76,88,100].map(y=>`<line x1="66" y1="${y}" x2="146" y2="${y+3}" stroke="${C.vio}" stroke-width="2" opacity=".6"/>`).join("")}
     <path d="M308 8 q-26 40 -40 86 l6 2 q18 -46 34 -88z" fill="${C.dark}"/>`),
   4: () => svgWrap(complete(10, 62, C.red, 1.3)),
   5: () => { const cube=(x,y,s,c,l)=>`<g transform="translate(${x},${y})"><polygon points="0,${s*.3} ${s*.5},0 ${s},${s*.3} ${s*.5},${s*.6}" fill="${c}" opacity=".55"/><polygon points="0,${s*.3} ${s*.5},${s*.6} ${s*.5},${s*1.2} 0,${s*.9}" fill="${c}"/><polygon points="${s},${s*.3} ${s*.5},${s*.6} ${s*.5},${s*1.2} ${s},${s*.9}" fill="${c}" opacity=".8"/><text x="${s/2}" y="${s*1.2+16}" text-anchor="middle" font-size="13" font-weight="700" fill="${C.dark}">${l}</text></g>`;
-    return svgWrap(cube(30,62,22,C.red,"1³")+cube(64,22,62,C.red,"12³")+`<text x="152" y="80" font-size="26" font-weight="800" fill="${C.dark}">=</text>`+cube(180,26,54,C.vdk,"9³")+cube(240,20,60,C.vdk,"10³")); },
+    return svgWrap(cube(30,62,22,C.red,"a³")+cube(64,22,62,C.red,"b³")+`<text x="152" y="80" font-size="26" font-weight="800" fill="${C.dark}">=</text>`+cube(180,26,54,C.vdk,"c³")+cube(240,20,60,C.vdk,"d³")); },
   6: () => { let s=""; const r=17, w=Math.sqrt(3)*r; for (let row=-1;row<6;row++) for (let col=-1;col<12;col++){ const cx=col*w+(row%2?w/2:0)+8, cy=row*1.5*r+12;
       const hex=circlePts(6,cx,cy,r-1.5,-Math.PI/2); const k=(row*7+col*3)%9; s+=`<polygon points="${pts(hex)}" fill="${k===0?C.red:k<3?C.vio:C.soft}" stroke="#fff" stroke-width="2"/>`; } return svgWrap(s); },
   9: () => { let s=`<line x1="20" y1="80" x2="300" y2="80" stroke="${C.dark}" stroke-width="2"/><text x="20" y="108" font-size="14" fill="${C.dark}">0</text><text x="280" y="108" font-size="14" font-weight="800" fill="${C.red}">1</text><line x1="284" y1="70" x2="284" y2="90" stroke="${C.red}" stroke-width="3"/>`;
