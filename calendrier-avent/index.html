@@ -389,7 +389,7 @@ const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 // MODE_APERCU = true : toutes les cases s'ouvrent (version de relecture).
 // Mettre à false pour la version publique : chaque case s'ouvre à sa date.
-const MODE_APERCU = true;
+const MODE_APERCU = false;
 const PREVIEW = MODE_APERCU || params.has("apercu") || location.hash === "#apercu";
 const store = {
   get(){ try{ return JSON.parse(localStorage.getItem("avent-maths-"+YEAR)||"[]") }catch(e){ return [] } },
@@ -418,7 +418,7 @@ function renderStatus(){
   else if (LIMIT === 0){
     const days = Math.round((Date.UTC(YEAR,11,1) - Date.UTC(t.y,t.m-1,t.d)) / 864e5);
     msg = `<span class="pill">J−${days}</span> La première case s'ouvre le 1<sup>er</sup> décembre. Revenez vite !`;
-  } else if (LIMIT < 24 && t.y === YEAR) msg = `<span class="pill">${t.d} décembre</span> La case du jour vous attend (elle brille).`;
+  } else if (LIMIT < 24 && t.y === YEAR) msg = `<span class="pill">${t.d === 1 ? "1<sup>er</sup>" : t.d} décembre</span> La case du jour vous attend (elle brille).`;
   else msg = `<span class="pill">Joyeuses fêtes</span> Toutes les cases sont ouvertes.`;
   $("#status").innerHTML = msg + `<span class="prog">${opened.size} / 24 cases ouvertes</span>`;
 }
